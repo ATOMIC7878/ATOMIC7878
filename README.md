@@ -1,138 +1,48 @@
-<div align="center">
+<img src="shadow-banner.png" width="100%" alt="Rohit Vishwakarma — Frontend, Full-Stack and Software Testing" />
 
-<img src="shadow-banner.jpg" alt="Original dark anime banner with a hooded shadow-mage, crimson light, silver smoke, and black shadows" width="100%" />
+<p align="center"><a href="#profile">Profile</a> · <a href="#skills">Skills</a> · <a href="#projects">Projects</a> · <a href="#activity">Activity</a> · <a href="https://www.linkedin.com/in/rohit-vishwakarma-207476345/">LinkedIn</a></p>
 
-### ROHIT VISHWAKARMA
+## Profile
 
-**Frontend & Full-Stack Development · Software Testing**
+I'm Rohit, a Computer Science student in Mumbai. I build web interfaces and the APIs behind them. I also enjoy the testing side of development, from writing test cases to tracking down why a feature behaves differently than expected.
 
-[🌀 About](#about) · [⚔️ Toolkit](#toolkit) · [📚 Projects](#projects) · [📈 GitHub stats](#github-stats) · [🤝 Connect](#connect)
+| On my desk | In my projects |
+| --- | --- |
+| Frontend & full stack | React interfaces, JavaScript services and Python APIs |
+| Software testing | Functional testing, browser automation and API checks |
+| Outside code | Naruto and The Eminence in Shadow |
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-CONNECT-c41632?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rohit-vishwakarma-207476345/)
-[![GitHub](https://img.shields.io/badge/GitHub-8_PROJECTS-c41632?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ATOMIC7878?tab=repositories)
+## Skills
 
-</div>
+| Area | Tools and languages |
+| --- | --- |
+| Frontend | React · HTML · JavaScript · TypeScript |
+| Backend and programming | Python · FastAPI · Java · C++ · Kotlin |
+| Testing | Selenium WebDriver · TestNG · JUnit · Postman |
 
----
+## Projects
 
-## 🌀 About
-
-I’m **Rohit**, a Computer Science student with good working knowledge of **frontend and full-stack development**. I also bring a software-testing mindset: I enjoy checking the details, writing test cases, finding bugs, and making projects more reliable.
-
-> **Current arc:** building useful projects, exploring new ideas, and improving with every release.
-
----
-
-## ⚔️ Toolkit
-
-<div align="center">
-
-![Java](https://img.shields.io/badge/Java-17121d?style=for-the-badge&logo=openjdk&logoColor=ff9b35)
-![Python](https://img.shields.io/badge/Python-17121d?style=for-the-badge&logo=python&logoColor=ffd43b)
-![C++](https://img.shields.io/badge/C%2B%2B-17121d?style=for-the-badge&logo=cplusplus&logoColor=70a5ff)
-![Kotlin](https://img.shields.io/badge/Kotlin-17121d?style=for-the-badge&logo=kotlin&logoColor=b88cff)
-![JavaScript](https://img.shields.io/badge/JavaScript-17121d?style=for-the-badge&logo=javascript&logoColor=ffe066)
-![TypeScript](https://img.shields.io/badge/TypeScript-17121d?style=for-the-badge&logo=typescript&logoColor=70a5ff)
-![HTML](https://img.shields.io/badge/HTML-17121d?style=for-the-badge&logo=html5&logoColor=ff7043)
-![React](https://img.shields.io/badge/React-17121d?style=for-the-badge&logo=react&logoColor=61dafb)
-
-</div>
-
-**Testing & tools:** Manual testing · Functional testing · Test case writing · Bug reporting · Selenium WebDriver · TestNG · JUnit · Postman · IntelliJ IDEA
-
----
-
-## 📚 Projects
-
-**Click a panel to reveal the project details.**
+| Repository | What you'll find |
+| --- | --- |
+| [LinguaShield](https://github.com/ATOMIC7878/LinguaShield) | A multilingual research prototype for investigating suspicious messages, screenshots and recordings. |
+| [KneeNova](https://github.com/ATOMIC7878/KneeNova) | A React and Python app for uploading knee MRI studies, viewing DICOM images and reviewing reports. |
+| [Traffic Congestion Predictor](https://github.com/ATOMIC7878/Traffic-Congestion-Predictor) | Our team's first-place department hackathon project, using machine learning and live data to predict congestion. |
+| [KesslerGrid](https://github.com/ATOMIC7878/KesslerGrid) | An orbital traffic simulation exploring collision avoidance and smart contracts. |
+| [CarGameProject-PC](https://github.com/ATOMIC7878/CarGameProject-PC) | A PC car game I built during an AR/VR workshop. |
+| [OtakuVerse](https://github.com/ATOMIC7878/OtakuVerse) | A web platform for sharing study notes. |
+| [CodeVaultX Backend](https://github.com/ATOMIC7878/codevaultx-backend) | The JavaScript backend API for CodeVaultX. |
+| [Smart Green Zone Guardian](https://github.com/ATOMIC7878/Smart-Green-Zone-Guardian) | An IoT project for monitoring green zones. |
 
 <details>
-<summary>🛡️ LinguaShield — Multilingual Scam Investigation</summary>
+<summary><strong>Inside LinguaShield</strong> · Explore an investigation</summary>
 
-A multimodal research prototype for examining suspicious messages, images, audio, and possible voice impersonation. It brings text, visual, acoustic, speaker-comparison, and copilot workflows together; English, Hindi, and Marathi are supported in selected workflows.
+A suspicious conversation can start with a message and continue through a screenshot or voice note. LinguaShield brings those pieces into one investigation. TrustPath connects the evidence, and the LUI copilot helps explain the findings. Selected workflows support English, Hindi and Marathi.
 
-**Stack:** Python · FastAPI · Browser frontend · ML, audio, and OCR workflows
-
-**Responsible-use note:** Investigation support, not guaranteed scam detection. Audio scores do not prove synthetic speech, and speaker similarity does not prove identity.
-
-[↗ View LinguaShield](https://github.com/ATOMIC7878/LinguaShield)
+The prototype uses FastAPI, OCR and audio analysis. A voice similarity score alone cannot establish identity, and an acoustic score alone cannot establish whether speech is synthetic.
 
 </details>
 
-<details>
-<summary>🏎️ CarGameProject-PC — AR/VR Workshop Project</summary>
-
-A PC car game built as a project during an AR/VR workshop.
-
-[↗ View CarGameProject-PC](https://github.com/ATOMIC7878/CarGameProject-PC)
-
-</details>
-
-<details>
-<summary>🦿 KneeNova — Full-Stack Knee MRI App</summary>
-
-A knee MRI workflow with study uploads, DICOM viewing, results, and reports.
-
-**Stack:** React · JavaScript · Python · DICOM tools
-
-[↗ View KneeNova](https://github.com/ATOMIC7878/KneeNova)
-
-</details>
-
-<details>
-<summary>🛰️ KesslerGrid — Orbital Traffic Management</summary>
-
-A space-traffic and collision-avoidance prototype combining orbital simulation with smart-contract concepts.
-
-**Stack:** TypeScript · React · Ethereum / EVM
-
-[↗ View KesslerGrid](https://github.com/ATOMIC7878/KesslerGrid)
-
-</details>
-
-<details>
-<summary>🌿 Smart Green Zone Guardian — IoT Project</summary>
-
-An IoT project focused on smart green zones. More implementation detail will be added as its documentation grows.
-
-[↗ View Smart Green Zone Guardian](https://github.com/ATOMIC7878/Smart-Green-Zone-Guardian)
-
-</details>
-
-<details>
-<summary>🚦 Traffic Congestion Predictor — First-Place Hackathon Project</summary>
-
-A team prototype using machine learning and live APIs to predict traffic congestion. Its repository describes it as the team’s first-place department-fest hackathon project.
-
-[↗ View Traffic Congestion Predictor](https://github.com/ATOMIC7878/Traffic-Congestion-Predictor)
-
-</details>
-
-<details>
-<summary>🗃️ CodeVaultX Backend — Backend API</summary>
-
-Backend API for CodeVaultX.
-
-**Language:** JavaScript
-
-[↗ View CodeVaultX Backend](https://github.com/ATOMIC7878/codevaultx-backend)
-
-</details>
-
-<details>
-<summary>📚 OtakuVerse — Notes-Sharing Platform</summary>
-
-A premium notes-sharing platform built around the idea “Where Knowledge Meets Infinity.”
-
-**Language:** HTML
-
-[↗ View OtakuVerse](https://github.com/ATOMIC7878/OtakuVerse)
-
-</details>
-
----
-
-## 📈 GitHub stats
+## Activity
 
 <div align="center">
 
@@ -141,24 +51,4 @@ A premium notes-sharing platform built around the idea “Where Knowledge Meets 
 [![Explore repositories](https://img.shields.io/badge/EXPLORE-REPOSITORIES-c41632?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ATOMIC7878?tab=repositories)
 
 </div>
-
-GitHub also displays your contribution graph below the profile README.
-
----
-
-## 🤝 Connect
-
-<div align="center">
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Say_hello-ff6b35?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rohit-vishwakarma-207476345/)
-[![GitHub](https://img.shields.io/badge/GitHub-See_my_work-c41632?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ATOMIC7878)
-
-*Thanks for visiting. Pick a project above to open its panel.*
-
-</div>
-
-
-
-
-
 
