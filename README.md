@@ -1,9 +1,9 @@
-# Rohit Vishwakarma
+![Rohit Vishwakarma — frontend, full-stack development and testing](assets/hero.svg)
 
 **Frontend & full-stack development · Software testing**  
 Mumbai, India · [LinkedIn](https://www.linkedin.com/in/rohit-vishwakarma-207476345/)
 
-[Skills](#skills) · [Projects](#projects) · [GitHub activity](#github-activity) · [Learning journey](#learning-journey)
+[Tech stack](#tech-stack-and-skills) · [Projects](#projects) · [GitHub activity](#github-activity) · [Learning journey](#learning-journey)
 
 ## About me
 
@@ -11,7 +11,9 @@ I'm a Computer Science student interested in what happens between a click in the
 
 I work across the interface and the API. I also like writing test cases, reproducing bugs and checking what happens when an input is missing or unexpected.
 
-## Skills
+## Tech stack and skills
+
+![Tech stack and skills](assets/stack.svg)
 
 | Area | Tools and languages |
 | --- | --- |
@@ -20,6 +22,8 @@ I work across the interface and the API. I also like writing test cases, reprodu
 | Testing | Selenium WebDriver · TestNG · JUnit · Postman |
 
 ## Projects
+
+![Projects](assets/projects.svg)
 
 | Repository | What you'll find |
 | --- | --- |
@@ -43,13 +47,22 @@ The prototype uses FastAPI, OCR and audio analysis. A voice similarity score alo
 
 ## GitHub activity
 
+![GitHub activity](assets/activity.svg)
+
 <!-- scorecard:start -->
 [Explore all eight featured projects](#projects) · [View contribution history](https://github.com/ATOMIC7878?tab=overview) · [Browse public repositories](https://github.com/ATOMIC7878?tab=repositories)
 <!-- scorecard:end -->
 
-[View my animated contribution calendar](https://raw.githubusercontent.com/ATOMIC7878/ATOMIC7878/output/github-snake-dark.svg)
+### Contribution calendar
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ATOMIC7878/ATOMIC7878/output/github-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/ATOMIC7878/ATOMIC7878/output/github-snake.svg" alt="Animated snake moving across Rohit's GitHub contribution calendar">
+</picture>
 
 ## Learning journey
+
+![Learning journey](assets/journey.svg)
 
 | Experience | What I explored |
 | --- | --- |
@@ -58,6 +71,8 @@ The prototype uses FastAPI, OCR and audio analysis. A voice similarity score alo
 | Academic research | Bringing multilingual text, image and audio analysis into a single investigation in LinguaShield. |
 
 ## Connect
+
+![Connect](assets/connect.svg)
 
 For conversations about frontend development, API testing or any of these projects, [find me on LinkedIn](https://www.linkedin.com/in/rohit-vishwakarma-207476345/).
 
