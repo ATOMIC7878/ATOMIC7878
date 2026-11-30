@@ -1,4 +1,6 @@
-<img src="shadow-banner.png" width="100%" alt="Rohit Vishwakarma — Frontend, Full-Stack and Software Testing" />
+# Rohit Vishwakarma
+
+Frontend and full-stack development · Software testing
 
 <p align="center"><a href="#profile">Profile</a> · <a href="#skills">Skills</a> · <a href="#projects">Projects</a> · <a href="#activity">Activity</a> · <a href="https://www.linkedin.com/in/rohit-vishwakarma-207476345/">LinkedIn</a></p>
 
@@ -10,7 +12,6 @@ I'm Rohit, a Computer Science student in Mumbai. I build web interfaces and the 
 | --- | --- |
 | Frontend & full stack | React interfaces, JavaScript services and Python APIs |
 | Software testing | Functional testing, browser automation and API checks |
-| Outside code | Naruto and The Eminence in Shadow |
 
 ## Skills
 
@@ -29,7 +30,7 @@ I'm Rohit, a Computer Science student in Mumbai. I build web interfaces and the 
 | [Traffic Congestion Predictor](https://github.com/ATOMIC7878/Traffic-Congestion-Predictor) | Our team's first-place department hackathon project, using machine learning and live data to predict congestion. |
 | [KesslerGrid](https://github.com/ATOMIC7878/KesslerGrid) | An orbital traffic simulation exploring collision avoidance and smart contracts. |
 | [CarGameProject-PC](https://github.com/ATOMIC7878/CarGameProject-PC) | A PC car game I built during an AR/VR workshop. |
-| [OtakuVerse](https://github.com/ATOMIC7878/OtakuVerse) | A web platform for sharing study notes. |
+| [Study notes platform](https://github.com/ATOMIC7878/OtakuVerse) | A web platform for sharing study notes. |
 | [CodeVaultX Backend](https://github.com/ATOMIC7878/codevaultx-backend) | The JavaScript backend API for CodeVaultX. |
 | [Smart Green Zone Guardian](https://github.com/ATOMIC7878/Smart-Green-Zone-Guardian) | An IoT project for monitoring green zones. |
 
@@ -44,11 +45,4 @@ The prototype uses FastAPI, OCR and audio analysis. A voice similarity score alo
 
 ## Activity
 
-<div align="center">
-
-[![Rohit's GitHub stats](https://github-readme-stats.vercel.app/api?username=ATOMIC7878&show_icons=true&hide_border=true&bg_color=101018&title_color=f0edf0&icon_color=d51f3d&text_color=f2eee8)](https://github.com/ATOMIC7878)
-
-[![Explore repositories](https://img.shields.io/badge/EXPLORE-REPOSITORIES-c41632?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ATOMIC7878?tab=repositories)
-
-</div>
-
+[Browse my GitHub repositories](https://github.com/ATOMIC7878?tab=repositories)
