@@ -85,4 +85,3 @@ jobs:
             git commit -m "Refresh GitHub profile scorecard"
             git push
           fi
-

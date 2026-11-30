@@ -1,4 +1,4 @@
-![Rohit Vishwakarma — frontend, full-stack development and testing](assets/hero.svg)
+![Rohit Vishwakarma — frontend, full-stack development and testing](hero.svg)
 
 **Frontend & full-stack development · Software testing**  
 Mumbai, India · [LinkedIn](https://www.linkedin.com/in/rohit-vishwakarma-207476345/)
@@ -13,7 +13,7 @@ I work across the interface and the API. I also like writing test cases, reprodu
 
 ## Tech stack and skills
 
-![Tech stack and skills](assets/stack.svg)
+![Tech stack and skills](stack.svg)
 
 | Area | Tools and languages |
 | --- | --- |
@@ -23,7 +23,7 @@ I work across the interface and the API. I also like writing test cases, reprodu
 
 ## Projects
 
-![Projects](assets/projects.svg)
+![Projects](projects.svg)
 
 | Repository | What you'll find |
 | --- | --- |
@@ -47,7 +47,7 @@ The prototype uses FastAPI, OCR and audio analysis. A voice similarity score alo
 
 ## GitHub activity
 
-![GitHub activity](assets/activity.svg)
+![GitHub activity](activity.svg)
 
 <!-- scorecard:start -->
 [Explore all eight featured projects](#projects) · [View contribution history](https://github.com/ATOMIC7878?tab=overview) · [Browse public repositories](https://github.com/ATOMIC7878?tab=repositories)
@@ -62,7 +62,7 @@ The prototype uses FastAPI, OCR and audio analysis. A voice similarity score alo
 
 ## Learning journey
 
-![Learning journey](assets/journey.svg)
+![Learning journey](journey.svg)
 
 | Experience | What I explored |
 | --- | --- |
@@ -72,7 +72,6 @@ The prototype uses FastAPI, OCR and audio analysis. A voice similarity score alo
 
 ## Connect
 
-![Connect](assets/connect.svg)
+![Connect](connect.svg)
 
 For conversations about frontend development, API testing or any of these projects, [find me on LinkedIn](https://www.linkedin.com/in/rohit-vishwakarma-207476345/).
-
