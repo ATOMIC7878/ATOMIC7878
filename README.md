@@ -1,3 +1,7 @@
+[![The Last Checkpoint — play chapter one](checkpoint.svg)](https://atomic7878.github.io/ATOMIC7878/)
+
+**[Continue story](https://atomic7878.github.io/ATOMIC7878/)** · [Browse projects](#projects)
+
 ![Rohit Vishwakarma — frontend, full-stack development and testing](hero.svg)
 
 **Frontend & full-stack development · Software testing**  
@@ -75,3 +79,4 @@ The prototype uses FastAPI, OCR and audio analysis. A voice similarity score alo
 ![Connect](connect.svg)
 
 For conversations about frontend development, API testing or any of these projects, [find me on LinkedIn](https://www.linkedin.com/in/rohit-vishwakarma-207476345/).
+
