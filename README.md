@@ -1,17 +1,15 @@
 # Rohit Vishwakarma
 
-Frontend and full-stack development · Software testing
+**Frontend & full-stack development · Software testing**  
+Mumbai, India · [LinkedIn](https://www.linkedin.com/in/rohit-vishwakarma-207476345/)
 
-<p align="center"><a href="#profile">Profile</a> · <a href="#skills">Skills</a> · <a href="#projects">Projects</a> · <a href="#github-analytics--scorecard">Scorecard</a> · <a href="https://www.linkedin.com/in/rohit-vishwakarma-207476345/">LinkedIn</a></p>
+[Skills](#skills) · [Projects](#projects) · [GitHub activity](#github-activity) · [Learning journey](#learning-journey)
 
-## Profile
+## About me
 
-I'm Rohit, a Computer Science student in Mumbai. I build web interfaces and the APIs behind them. I also enjoy the testing side of development, from writing test cases to tracking down why a feature behaves differently than expected.
+I'm a Computer Science student interested in what happens between a click in the browser and a result someone can use. In KneeNova, that means following an MRI study from upload to report. In LinguaShield, it means helping someone trace a finding back to the message, image or recording behind it.
 
-| On my desk | In my projects |
-| --- | --- |
-| Frontend & full stack | React interfaces, JavaScript services and Python APIs |
-| Software testing | Functional testing, browser automation and API checks |
+I work across the interface and the API. I also like writing test cases, reproducing bugs and checking what happens when an input is missing or unexpected.
 
 ## Skills
 
@@ -43,15 +41,23 @@ The prototype uses FastAPI, OCR and audio analysis. A voice similarity score alo
 
 </details>
 
-## GitHub Analytics & Scorecard
+## GitHub activity
 
 <!-- scorecard:start -->
-| Quick stats | ATOMIC7878 |
-| --- | --- |
-| Featured projects | 8 |
-| Followers | [View on GitHub](https://github.com/ATOMIC7878?tab=followers) |
-| Public repositories | [Browse repositories](https://github.com/ATOMIC7878?tab=repositories) |
-
-Account metrics refresh after the first scorecard workflow run.
+[Explore all eight featured projects](#projects) · [View contribution history](https://github.com/ATOMIC7878?tab=overview) · [Browse public repositories](https://github.com/ATOMIC7878?tab=repositories)
 <!-- scorecard:end -->
+
+[View my animated contribution calendar](https://raw.githubusercontent.com/ATOMIC7878/ATOMIC7878/output/github-snake-dark.svg)
+
+## Learning journey
+
+| Experience | What I explored |
+| --- | --- |
+| AR/VR workshop | Building a PC car game as a hands-on workshop project. |
+| Department hackathon | Combining live traffic data with machine learning in a team that earned first place. |
+| Academic research | Bringing multilingual text, image and audio analysis into a single investigation in LinguaShield. |
+
+## Connect
+
+For conversations about frontend development, API testing or any of these projects, [find me on LinkedIn](https://www.linkedin.com/in/rohit-vishwakarma-207476345/).
 

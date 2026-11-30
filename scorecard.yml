@@ -36,27 +36,42 @@ jobs:
           original = [repo for repo in repos if not repo["fork"]]
           languages = Counter(repo["language"] for repo in original if repo["language"])
           query = """query($login:String!){user(login:$login){contributionsCollection{
-            contributionCalendar{totalContributions} totalCommitContributions
+            contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}} totalCommitContributions
             totalPullRequestContributions totalIssueContributions totalPullRequestReviewContributions
           }}}"""
           data = api("graphql", "-f", "query=" + query, "-f", "login=" + user)["data"]["user"]["contributionsCollection"]
+          days = sorted((day for week in data["contributionCalendar"]["weeks"] for day in week["contributionDays"]), key=lambda day: day["date"])
+          today = datetime.now(timezone.utc).date()
+          days = [day for day in days if day["date"] < today.isoformat()]
+          # Compare complete days so today's partial activity does not distort the trend.
+          recent = days[-30:]
+          previous = days[-60:-30]
+          def total(period):
+              return sum(day["contributionCount"] for day in period)
+
           lines = [
-              "### Quick stats", "", "| Metric | Value |", "| --- | ---: |",
-              f"| Followers | {profile['followers']} |",
-              f"| Stars received across original public repositories | {sum(r['stargazers_count'] for r in original)} |",
-              f"| Public repositories | {profile['public_repos']} |",
-              f"| Joined GitHub | {profile['created_at'][:10]} |",
-              "", "### Contributions in the past year", "", "| Metric | Count |", "| --- | ---: |",
-              f"| Total contributions | {data['contributionCalendar']['totalContributions']} |",
-              f"| Commit contributions | {data['totalCommitContributions']} |",
-              f"| Pull requests opened | {data['totalPullRequestContributions']} |",
-              f"| Issues opened | {data['totalIssueContributions']} |",
-              f"| Pull request reviews | {data['totalPullRequestReviewContributions']} |",
-              "", "### Primary languages by original public repository", "",
-              "| Language | Repositories |", "| --- | ---: |",
+              "### GitHub activity", "",
+              "| Public repositories | Stars received¹ | Followers | Joined GitHub |",
+              "| ---: | ---: | ---: | --- |",
+              f"| **{profile['public_repos']}** | **{sum(repo['stargazers_count'] for repo in original)}** | **{profile['followers']}** | {profile['created_at'][:10]} |",
+              "", f"**{data['contributionCalendar']['totalContributions']} contributions in the past year**", "",
+              "| Commit contributions | Pull requests opened | Reviews submitted | Issues opened |",
+              "| ---: | ---: | ---: | ---: |",
+              f"| {data['totalCommitContributions']} | {data['totalPullRequestContributions']} | {data['totalPullRequestReviewContributions']} | {data['totalIssueContributions']} |",
           ]
-          lines.extend(f"| {lang} | {count} |" for lang, count in languages.most_common(5))
-          lines.extend(["", f"Updated {datetime.now(timezone.utc):%Y-%m-%d} UTC · [Explore repositories](https://github.com/ATOMIC7878?tab=repositories)"])
+          if recent:
+              active = sum(day["contributionCount"] > 0 for day in recent)
+              lines += ["", f"**Last {len(recent)} complete days** · {total(recent)} contributions across {active} active days."]
+              if len(previous) == len(recent):
+                  lines.append(f"Previous {len(previous)} days: {total(previous)} contributions ({total(recent) - total(previous):+d} change).")
+          if languages:
+              lines += ["", "<details>", "<summary>Explore the repository language breakdown</summary>", "",
+                        "| Primary language | Repositories | Share² |", "| --- | ---: | ---: |"]
+              for lang, count in sorted(languages.items(), key=lambda item: (-item[1], item[0])):
+                  lines.append(f"| {lang} | {count} | {count / sum(languages.values()):.0%} |")
+              lines += ["", "² Share of original public repositories with a detected primary language.", "", "</details>"]
+          lines += ["", "¹ Stars on original public repositories.", "",
+                    f"Updated {today:%d %b %Y} UTC · [Contribution history](https://github.com/ATOMIC7878?tab=overview) · [Repositories](https://github.com/ATOMIC7878?tab=repositories)"]
           path = Path("README.md")
           before, rest = path.read_text().split("<!-- scorecard:start -->", 1)
           _, after = rest.split("<!-- scorecard:end -->", 1)
@@ -70,3 +85,4 @@ jobs:
             git commit -m "Refresh GitHub profile scorecard"
             git push
           fi
+
