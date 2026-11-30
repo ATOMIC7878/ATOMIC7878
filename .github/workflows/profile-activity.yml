@@ -69,15 +69,50 @@ jobs:
           for row,dayname in [(1,"Mon"),(3,"Wed"),(5,"Fri")]:
               grid += label(4,45+14*row,dayname,11)
           if route:
-              points = route + route[-2:0:-1] + [route[0]]
-              path = "M"+" L".join(f"{x} {y}" for x,y in points)
-              x,y = route[0]
-              grid += f"""<style>.runner{{offset-path:path('{path}');offset-rotate:0deg;offset-anchor:0px 0px;animation:travel {max(12,len(points)*0.55):.1f}s linear infinite}}.leg{{animation:stride .34s ease-in-out infinite alternate;transform-origin:0px -3px}}.back{{animation-direction:alternate-reverse}}@keyframes travel{{to{{offset-distance:100%}}}}@keyframes stride{{from{{transform:rotate(-24deg)}}to{{transform:rotate(24deg)}}}}@media(prefers-reduced-motion:reduce){{.runner,.leg{{animation:none}}}}</style><g class="runner"><g stroke="#172025" stroke-width="5" stroke-linecap="round"><path d="M2 -10 L0 -4"/><circle cx="3" cy="-14" r="2.5" fill="#ffd495"/></g><g stroke="#ffd495" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M2 -10 L0 -4 M1 -9 l-4 3 -3 -1 M2 -9 l4 2 3 -3"/><path class="leg" d="M0 -4 l-3 5 -4 0"/><path class="leg back" d="M0 -4 l4 3 1 4"/></g></g>"""
-          grid += label(38,159,"Runner visits active days" if route else "No contributions recorded in this period",14,"#ffd495")
+              # Travel and marker reveals share a clock. Each landing has a short pause.
+              count = len(route)
+              duration = max(5, count * 0.65 + 2)
+              step = (duration - 2) / count
+              styles = []
+              stops = []
+              markers = []
+              for i, (x, y) in enumerate(route):
+                  arrival = 100 * i * step / duration
+                  departure = 100 * (i + 0.30) * step / duration
+                  stops.append(f"{arrival:.4f}%,{departure:.4f}%{{transform:translate({x}px,{y}px)}}")
+                  if i:
+                      styles.append(f"@keyframes drop{i}{{0%{{opacity:0}}{arrival:.4f}%,100%{{opacity:1}}}}")
+                  effect = f'style="animation:drop{i} {duration}s step-end infinite"' if i else ""
+                  markers.append(f'<use href="#kunai" xlink:href="#kunai" x="{x}" y="{y}" {effect}/>')
+              styles.append("@keyframes patrol{" + "".join(stops) + f"100%{{transform:translate({route[-1][0]}px,{route[-1][1]}px)}}" + "}")
+              grid += '<defs><g id="kunai" transform="rotate(36)"><path d="M0 4 -1.8 -0.5 0 -2 1.8 -0.5Z" fill="#ffe0a2" stroke="#18262b" stroke-width=".6"/><path d="M0 -2v-1.4" stroke="#fff1cf"/><circle cy="-4" r=".8" fill="none" stroke="#fff1cf" stroke-width=".6"/></g></defs>'
+              grid += "<style>" + "".join(styles) + f".ninja{{animation:patrol {duration}s linear infinite}}" + """
+              .stride{animation:kick .32s ease-in-out infinite alternate;transform-origin:0px -4px}
+              .rear{animation-direction:alternate-reverse}
+              @keyframes kick{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+              @media(prefers-reduced-motion:reduce){.ninja,.stride,.trail use{animation:none!important}}
+              </style>"""
+              grid += '<g class="trail" xmlns:xlink="http://www.w3.org/1999/xlink">' + "".join(markers) + '</g>'
+              x, y = route[0]
+              grid += f'<g class="ninja" transform="translate({x} {y})">'
+              grid += """<g stroke-linecap="round" stroke-linejoin="round">
+              <path d="M-4 -3 Q-8 -12 -11 -20 Q-7 -16 -2 -5Z" fill="#c1dbed" stroke="#26333f" stroke-width=".7"/>
+              <path d="M-5 -5l4 -2 M-3 -6l3 5" stroke="#e7b975" stroke-width="1.5"/>
+              <path class="stride rear" d="M0 -4l-4 4 -4 -1" fill="none" stroke="#9ba8bc" stroke-width="2.5"/>
+              <path class="stride" d="M0 -4l4 2 -1 4" fill="none" stroke="#c4d0dc" stroke-width="2.5"/>
+              <path d="M1 -12l3 2 -3 7 -4 -1z" fill="#243049" stroke="#c1cdd7" stroke-width=".9"/>
+              <path d="M1 -11l-4 3 -4 -2 M3 -10l3 3 4 -2" fill="none" stroke="#aab9c9" stroke-width="2"/>
+              <path d="M9 -9l2 -2 4 -1 -2.8 3Z" fill="#ffd59c"/>
+              <path d="M0 -16q-4 2 -7 -1l2 3 4 .3" fill="#e67467"/>
+              <circle cx="2" cy="-15" r="3.7" fill="#202a40" stroke="#bac8d4" stroke-width=".8"/>
+              <path d="M-.8 -15.7l6 -.6" stroke="#e67467" stroke-width="1.6"/>
+              <path d="M3 -15.3h1.8" stroke="#fff1c9" stroke-width=".8"/>
+              </g></g>"""
+          grid += label(38,159,"Kunai mark visited contribution days" if route else "No contributions recorded in this period",14,"#ffd495")
           for i,col in enumerate(palette.values()):
               grid += f'<rect x="{639+15*i}" y="148" width="11" height="11" rx="2" fill="{col}"/>'
           grid += label(606,158,"Less",12)+label(722,158,"More",12)
-          (target/"runner.svg").write_text(panel("Daily contributions and animated runner",max(790,55+14*len(weeks)),178,grid))
+          (target/"runner.svg").write_text(panel("Daily contributions and animated ninja",max(790,55+14*len(weeks)),178,grid))
       - name: Publish changed panels
         run: |
           set -euo pipefail
@@ -97,4 +132,3 @@ jobs:
             git -C published commit -m 'Refresh contribution panels'
             git -C published push origin HEAD:refs/heads/profile-activity
           fi
-
