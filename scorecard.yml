@@ -1,0 +1,72 @@
+name: Refresh profile scorecard
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/scorecard.yml', 'README.md']
+permissions:
+  contents: write
+concurrency:
+  group: profile-scorecard
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read public GitHub metrics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          from collections import Counter
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import json
+          import subprocess
+
+          def api(*args):
+              return json.loads(subprocess.check_output(["gh", "api", *args]))
+
+          user = "ATOMIC7878"
+          profile = api(f"users/{user}")
+          repos = [repo for page in api("--paginate", "--slurp", f"users/{user}/repos?type=owner&per_page=100") for repo in page]
+          original = [repo for repo in repos if not repo["fork"]]
+          languages = Counter(repo["language"] for repo in original if repo["language"])
+          query = """query($login:String!){user(login:$login){contributionsCollection{
+            contributionCalendar{totalContributions} totalCommitContributions
+            totalPullRequestContributions totalIssueContributions totalPullRequestReviewContributions
+          }}}"""
+          data = api("graphql", "-f", "query=" + query, "-f", "login=" + user)["data"]["user"]["contributionsCollection"]
+          lines = [
+              "### Quick stats", "", "| Metric | Value |", "| --- | ---: |",
+              f"| Followers | {profile['followers']} |",
+              f"| Stars received across original public repositories | {sum(r['stargazers_count'] for r in original)} |",
+              f"| Public repositories | {profile['public_repos']} |",
+              f"| Joined GitHub | {profile['created_at'][:10]} |",
+              "", "### Contributions in the past year", "", "| Metric | Count |", "| --- | ---: |",
+              f"| Total contributions | {data['contributionCalendar']['totalContributions']} |",
+              f"| Commit contributions | {data['totalCommitContributions']} |",
+              f"| Pull requests opened | {data['totalPullRequestContributions']} |",
+              f"| Issues opened | {data['totalIssueContributions']} |",
+              f"| Pull request reviews | {data['totalPullRequestReviewContributions']} |",
+              "", "### Primary languages by original public repository", "",
+              "| Language | Repositories |", "| --- | ---: |",
+          ]
+          lines.extend(f"| {lang} | {count} |" for lang, count in languages.most_common(5))
+          lines.extend(["", f"Updated {datetime.now(timezone.utc):%Y-%m-%d} UTC · [Explore repositories](https://github.com/ATOMIC7878?tab=repositories)"])
+          path = Path("README.md")
+          before, rest = path.read_text().split("<!-- scorecard:start -->", 1)
+          _, after = rest.split("<!-- scorecard:end -->", 1)
+          path.write_text(before + "<!-- scorecard:start -->\n" + "\n".join(lines) + "\n<!-- scorecard:end -->" + after)
+      - name: Save updated metrics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh GitHub profile scorecard"
+            git push
+          fi

@@ -2,7 +2,7 @@
 
 Frontend and full-stack development · Software testing
 
-<p align="center"><a href="#profile">Profile</a> · <a href="#skills">Skills</a> · <a href="#projects">Projects</a> · <a href="#activity">Activity</a> · <a href="https://www.linkedin.com/in/rohit-vishwakarma-207476345/">LinkedIn</a></p>
+<p align="center"><a href="#profile">Profile</a> · <a href="#skills">Skills</a> · <a href="#projects">Projects</a> · <a href="#github-analytics--scorecard">Scorecard</a> · <a href="https://www.linkedin.com/in/rohit-vishwakarma-207476345/">LinkedIn</a></p>
 
 ## Profile
 
@@ -43,6 +43,15 @@ The prototype uses FastAPI, OCR and audio analysis. A voice similarity score alo
 
 </details>
 
-## Activity
+## GitHub Analytics & Scorecard
 
-[Browse my GitHub repositories](https://github.com/ATOMIC7878?tab=repositories)
+<!-- scorecard:start -->
+| Quick stats | ATOMIC7878 |
+| --- | --- |
+| Featured projects | 8 |
+| Followers | [View on GitHub](https://github.com/ATOMIC7878?tab=followers) |
+| Public repositories | [Browse repositories](https://github.com/ATOMIC7878?tab=repositories) |
+
+Account metrics refresh after the first scorecard workflow run.
+<!-- scorecard:end -->
+
