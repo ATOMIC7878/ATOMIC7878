@@ -1,0 +1,100 @@
+name: Refresh activity and runner
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: profile-runner
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Read contribution calendar and draw both panels
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          import json, os, subprocess
+          from datetime import date
+          from pathlib import Path
+
+          query = """query($login:String!){user(login:$login){contributionsCollection{
+            totalCommitContributions totalPullRequestContributions totalIssueContributions totalPullRequestReviewContributions
+            contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount contributionLevel}}}
+          }}}"""
+          result = subprocess.check_output(["gh","api","graphql","-f","query="+query,"-f","login="+os.environ["OWNER"]])
+          metrics = json.loads(result)["data"]["user"]["contributionsCollection"]
+          calendar = metrics["contributionCalendar"]
+          weeks = calendar["weeks"]
+          days = [(i,d) for i,w in enumerate(weeks) for d in w["contributionDays"]]
+          if not days:
+              raise ValueError("GitHub returned an empty calendar")
+          target = Path("panels")
+          target.mkdir()
+          def panel(name,w,h,body):
+              svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img"><title>{name}</title><rect width="100%" height="100%" rx="12" fill="#101d24"/><g font-family="Arial,sans-serif" fill="#e7f1ee">{body}</g></svg>'
+              return svg
+          def label(x,y,value,size,color="#e7f1ee"):
+              return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}">{value}</text>'
+          summary = label(20,31,"Contributions in the past year",21)
+          values = [("Total",calendar["totalContributions"]),("Commits",metrics["totalCommitContributions"]),("Pull requests",metrics["totalPullRequestContributions"]),("Issues",metrics["totalIssueContributions"]),("Reviews",metrics["totalPullRequestReviewContributions"])]
+          for i,(caption,num) in enumerate(values):
+              x = 20 + i*154
+              summary += label(x,78,num,32,"#92ebca")+label(x,102,caption,15)
+          (target/"activity.svg").write_text(panel("GitHub activity",790,124,summary))
+          palette = {"NONE":"#283740","FIRST_QUARTILE":"#27544d","SECOND_QUARTILE":"#337f69","THIRD_QUARTILE":"#53ad8a","FOURTH_QUARTILE":"#98eac3"}
+          grid = ""
+          route = []
+          prior_month = None
+          for i,w in enumerate(weeks):
+              stamp = date.fromisoformat(w["contributionDays"][0]["date"])
+              if stamp.month != prior_month and i < len(weeks)-2:
+                  grid += label(38+14*i,23,stamp.strftime("%b"),12)
+                  prior_month = stamp.month
+          for i,d in days:
+              x,y = 38+i*14,36+d["weekday"]*14
+              count = d["contributionCount"]
+              grid += f'<rect x="{x}" y="{y}" width="11" height="11" rx="2" fill="{palette[d["contributionLevel"]]}"><title>{d["date"]}: {count} contributions</title></rect>'
+              if count:
+                  route.append((x+5.5,y+5.5))
+          for row,dayname in [(1,"Mon"),(3,"Wed"),(5,"Fri")]:
+              grid += label(4,45+14*row,dayname,11)
+          if route:
+              points = route + route[-2:0:-1] + [route[0]]
+              path = "M"+" L".join(f"{x} {y}" for x,y in points)
+              x,y = route[0]
+              grid += f"""<style>.runner{{offset-path:path('{path}');offset-rotate:0deg;offset-anchor:0px 0px;animation:travel {max(12,len(points)*0.55):.1f}s linear infinite}}.leg{{animation:stride .34s ease-in-out infinite alternate;transform-origin:0px -3px}}.back{{animation-direction:alternate-reverse}}@keyframes travel{{to{{offset-distance:100%}}}}@keyframes stride{{from{{transform:rotate(-24deg)}}to{{transform:rotate(24deg)}}}}@media(prefers-reduced-motion:reduce){{.runner,.leg{{animation:none}}}}</style><g class="runner"><g stroke="#172025" stroke-width="5" stroke-linecap="round"><path d="M2 -10 L0 -4"/><circle cx="3" cy="-14" r="2.5" fill="#ffd495"/></g><g stroke="#ffd495" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M2 -10 L0 -4 M1 -9 l-4 3 -3 -1 M2 -9 l4 2 3 -3"/><path class="leg" d="M0 -4 l-3 5 -4 0"/><path class="leg back" d="M0 -4 l4 3 1 4"/></g></g>"""
+          grid += label(38,159,"Runner visits active days" if route else "No contributions recorded in this period",14,"#ffd495")
+          for i,col in enumerate(palette.values()):
+              grid += f'<rect x="{639+15*i}" y="148" width="11" height="11" rx="2" fill="{col}"/>'
+          grid += label(606,158,"Less",12)+label(722,158,"More",12)
+          (target/"runner.svg").write_text(panel("Daily contributions and animated runner",max(790,55+14*len(weeks)),178,grid))
+      - name: Publish changed panels
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin refs/heads/profile-activity >/dev/null; then
+            git fetch origin refs/heads/profile-activity
+            git worktree add --detach published FETCH_HEAD
+          else
+            git worktree add --detach published HEAD
+            git -C published checkout --orphan profile-activity
+            git -C published rm -rf --ignore-unmatch .
+          fi
+          cp panels/*.svg published/
+          git -C published config user.name 'github-actions[bot]'
+          git -C published config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C published add activity.svg runner.svg
+          if ! git -C published diff --cached --quiet; then
+            git -C published commit -m 'Refresh contribution panels'
+            git -C published push origin HEAD:refs/heads/profile-activity
+          fi
+

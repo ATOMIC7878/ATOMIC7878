@@ -51,18 +51,11 @@ The prototype uses FastAPI, OCR and audio analysis. A voice similarity score alo
 
 ## GitHub activity
 
-![GitHub activity](activity.svg)
-
-<!-- scorecard:start -->
-[Explore all eight featured projects](#projects) · [View contribution history](https://github.com/ATOMIC7878?tab=overview) · [Browse public repositories](https://github.com/ATOMIC7878?tab=repositories)
-<!-- scorecard:end -->
+![Activity in the past year](https://raw.githubusercontent.com/ATOMIC7878/ATOMIC7878/profile-activity/activity.svg)
 
 ### Contribution calendar
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ATOMIC7878/ATOMIC7878/output/github-snake-dark.svg">
-  <img src="https://raw.githubusercontent.com/ATOMIC7878/ATOMIC7878/output/github-snake.svg" alt="Animated snake moving across Rohit's GitHub contribution calendar">
-</picture>
+[![Animated stick figure running between contribution days](https://raw.githubusercontent.com/ATOMIC7878/ATOMIC7878/profile-activity/runner.svg)](https://github.com/ATOMIC7878?tab=overview)
 
 ## Learning journey
 
@@ -79,4 +72,5 @@ The prototype uses FastAPI, OCR and audio analysis. A voice similarity score alo
 ![Connect](connect.svg)
 
 For conversations about frontend development, API testing or any of these projects, [find me on LinkedIn](https://www.linkedin.com/in/rohit-vishwakarma-207476345/).
+
 
