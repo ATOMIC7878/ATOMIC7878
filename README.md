@@ -1,17 +1,18 @@
-[![The Last Checkpoint — play chapter one](checkpoint.svg)](https://atomic7878.github.io/ATOMIC7878/)
-
-**[Continue story](https://atomic7878.github.io/ATOMIC7878/)** · [Browse projects](#projects)
-
 ![Rohit Vishwakarma — frontend, full-stack development and testing](hero.svg)
 
 **Frontend & full-stack development · Software testing**  
 Mumbai, India · [LinkedIn](https://www.linkedin.com/in/rohit-vishwakarma-207476345/)
 
-[About me](#about-me) · [Tech stack](#tech-stack-and-skills) · [Projects](#projects) · [GitHub activity](#github-activity) · [Learning journey](#learning-journey) · [Connect](#connect)
+<p align="center">
+  <a href="#about-me"><img src="nav-about-me.svg" width="132" height="46" alt="About me" /></a>
+  <a href="#tech-stack-and-skills"><img src="nav-tech-stack-and-skills.svg" width="132" height="46" alt="Tech stack" /></a>
+  <a href="#projects"><img src="nav-projects.svg" width="132" height="46" alt="Projects" /></a>
+  <a href="#github-activity"><img src="nav-github-activity.svg" width="132" height="46" alt="Activity" /></a>
+  <a href="#journey"><img src="nav-journey.svg" width="132" height="46" alt="Journey" /></a>
+  <a href="#connect"><img src="nav-connect.svg" width="132" height="46" alt="Connect" /></a>
+</p>
 
 ## About me
-
-<img src="section-about.svg" width="100%" alt="" />
 
 ![Rohit Vishwakarma, Computer Science student in Mumbai](rohit-about.svg)
 
@@ -21,29 +22,7 @@ In **KneeNova**, that interaction takes a knee MRI study from upload to report. 
 
 ## Tech stack and skills
 
-<img src="section-skills.svg" width="100%" alt="" />
-
-![Frontend, backend and testing toolkit](rohit-toolkit.svg)
-
-<details open>
-<summary><strong>Languages, tools and practices</strong></summary>
-
-| Area | Languages, tools and practices |
-| :--- | :--- |
-| **Programming** | JAVA · PYTHON · C++ · KOTLIN · JAVASCRIPT · TYPESCRIPT |
-| **Frontend** | REACT · HTML · CSS · JAVASCRIPT · TYPESCRIPT |
-| **Backend & APIs** | FASTAPI · PYTHON · PHP · JDBC · JAVASCRIPT · XML |
-| **Databases** | SQL · MYSQL · SQLITE · MONGODB |
-| **Software testing** | SELENIUM WEBDRIVER · TESTNG · JUNIT · POSTMAN · JMETER |
-| **Quality assurance** | MANUAL TESTING · FUNCTIONAL TESTING · TEST CASE DESIGN |
-| **Multimodal analysis** | OCR · IMAGE ANALYSIS · MULTILINGUAL TEXT ANALYSIS · AUDIO ANALYSIS · SPEAKER COMPARISON |
-| **Machine learning** | PREDICTION · LIVE TRAFFIC DATA |
-| **Internet of Things** | ESP32 · ARDUINO · RASPBERRY PI · SENSOR NETWORKS · THINGSPEAK |
-| **Core CS & tools** | DSA (C++) · OOP · DBMS · NETWORKING · LINUX · GIT · AGILE · UNITY |
-
-</details>
-
-<img src="section-projects.svg" width="100%" alt="" />
+![Programming languages, web development, databases, testing, machine learning, IoT and core CS skills](stack.svg)
 
 ## Projects
 
@@ -65,32 +44,21 @@ In **KneeNova**, that interaction takes a knee MRI study from upload to report. 
 
 ## GitHub activity
 
-<img src="section-activity.svg" width="100%" alt="" />
-
 ![Activity in the past year](https://raw.githubusercontent.com/ATOMIC7878/ATOMIC7878/profile-activity/activity.svg)
 
 ### Contribution calendar
 
 [![Animated stick figure running between contribution days](https://raw.githubusercontent.com/ATOMIC7878/ATOMIC7878/profile-activity/runner.svg)](https://github.com/ATOMIC7878?tab=overview)
 
-## Learning journey
+## Journey
 
-<img src="section-journey.svg" width="100%" alt="" />
-
-![Learning journey from workshop to hackathon to research](rohit-journey.svg)
-
-**AR/VR workshop**  
-I built a playable [PC driving game](https://github.com/ATOMIC7878/CarGameProject-PC) during the workshop.
-
-**Department hackathon**  
-Our team combined live traffic data with machine learning in [Traffic Congestion Predictor](https://github.com/ATOMIC7878/Traffic-Congestion-Predictor) and earned first place.
-
-**Academic research**  
-With [LinguaShield](https://github.com/ATOMIC7878/LinguaShield), I explored how text, image, and audio findings can help someone investigate a suspicious conversation across languages.
+| Milestone | What I built |
+| :--- | :--- |
+| **AR/VR workshop** | Built a playable [PC driving game](https://github.com/ATOMIC7878/CarGameProject-PC) during the workshop. |
+| **Department hackathon** | Our team won **first place** with [Traffic Congestion Predictor](https://github.com/ATOMIC7878/Traffic-Congestion-Predictor), combining live data with machine learning. |
+| **Academic research** | Built [LinguaShield](https://github.com/ATOMIC7878/LinguaShield) to bring messages, screenshots and recordings into one multilingual investigation. |
 
 ## Connect
-
-<img src="section-connect.svg" width="100%" alt="" />
 
 [![Connect with Rohit Vishwakarma on LinkedIn](rohit-linkedin.svg)](https://www.linkedin.com/in/rohit-vishwakarma-207476345/)
 
