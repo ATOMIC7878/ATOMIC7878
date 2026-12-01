@@ -1,156 +1,77 @@
-name: Update project showcase
+name: Refresh projects
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - ".github/workflows/project-index.yml"
+    paths: ['.github/workflows/project-index.yml']
   schedule:
-    - cron: "24 * * * *"
+    - cron: '24 * * * *'
 
 permissions:
   contents: write
 
 concurrency:
-  group: project-showcase
+  group: project-index
   cancel-in-progress: false
 
 jobs:
-  update:
+  refresh:
     runs-on: ubuntu-latest
     steps:
-      - name: Refresh the Projects section in README.md
-        uses: actions/github-script@v7
+      - uses: actions/github-script@v7
         with:
           script: |
             const { owner, repo } = context.repo;
-
             const projects = {
-              "LinguaShield": [
-                "LinguaShield", "Security research",
-                "Investigate suspicious messages, screenshots and voice recordings across supported languages."
-              ],
-              "KneeNova": [
-                "KneeNova", "Medical imaging",
-                "Upload knee MRI studies, inspect DICOM images and review reports."
-              ],
-              "Traffic-Congestion-Predictor": [
-                "Traffic Congestion Predictor", "Machine learning",
-                "Predict traffic congestion with live data. First place at our department hackathon."
-              ],
-              "KesslerGrid": [
-                "KesslerGrid", "Orbital simulation",
-                "Explore satellite traffic, collision avoidance and smart contracts."
-              ],
-              "CarGameProject-PC": [
-                "CarGameProject-PC", "Game development",
-                "A PC driving game I built during an AR/VR workshop."
-              ],
-              "OtakuVerse": [
-                "OtakuVerse", "Web development",
-                "A web platform for sharing study notes."
-              ],
-              "codevaultx-backend": [
-                "CodeVaultX Backend", "Backend development",
-                "The JavaScript API behind CodeVaultX."
-              ],
-              "Smart-Green-Zone-Guardian": [
-                "Smart Green Zone Guardian", "Internet of Things",
-                "An IoT project for monitoring green zones."
-              ]
+              "LinguaShield": ["LinguaShield", "Investigate suspicious messages, images and recordings across multiple languages."],
+              "KneeNova": ["KneeNova", "Upload knee MRI studies, view DICOM images and review reports."],
+              "Traffic-Congestion-Predictor": ["Traffic Congestion Predictor", "Predict congestion with machine learning and live data. First place at our department hackathon."],
+              "KesslerGrid": ["KesslerGrid", "Simulate orbital traffic and explore collision avoidance."],
+              "CarGameProject-PC": ["CarGameProject-PC", "A PC driving game I built during an AR/VR workshop."],
+              "OtakuVerse": ["OtakuVerse", "A web platform for sharing study notes."],
+              "codevaultx-backend": ["CodeVaultX Backend", "The JavaScript API behind CodeVaultX."],
+              "Smart-Green-Zone-Guardian": ["Smart Green Zone Guardian", "An IoT project for monitoring green zones."]
             };
 
-            const publicRepos = await github.paginate(
-              github.rest.repos.listForUser,
-              { username: owner, type: "owner", per_page: 100 }
-            );
+            const repos = await github.paginate(github.rest.repos.listForUser, {
+              username: owner, type: "owner", per_page: 100
+            });
 
-            const ordered = publicRepos
+            const ordered = repos
               .filter(r => Object.hasOwn(projects, r.name))
-              .sort((a, b) =>
-                b.pushed_at.localeCompare(a.pushed_at) ||
-                a.name.localeCompare(b.name)
-              );
+              .sort((a, b) => b.pushed_at.localeCompare(a.pushed_at)
+                || a.name.localeCompare(b.name));
 
-            if (!ordered.length) {
-              throw new Error("No featured repositories were found.");
+            if (!ordered.length) throw new Error("No matching projects found.");
+
+            const lines = ["## Projects", ""];
+            for (const [i, r] of ordered.entries()) {
+              const [name, description] = projects[r.name];
+              const link = `[${name}](${r.html_url})`;
+              const date = r.pushed_at.slice(0, 10);
+              if (i === 0) {
+                lines.push("> **Latest update**", ">",
+                  `> ### ${link}`, ">", `> ${description}`, ">",
+                  `> Last push: ${date}`, "", "### More projects", "");
+              } else {
+                lines.push(`**${link}** · ${date}  `, description, "");
+              }
             }
-
-            const date = new Intl.DateTimeFormat("en-GB", {
-              day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
-            });
-
-            const entries = ordered.map(r => {
-              const [name, field, description] = projects[r.name];
-              return {
-                link: `[${name}](${r.html_url})`,
-                field,
-                description,
-                updated: date.format(new Date(r.pushed_at))
-              };
-            });
-
-            const [latest, ...others] = entries;
-            const start = "<!-- project-showcase:start -->";
-            const end = "<!-- project-showcase:end -->";
-
-            const lines = [
-              start,
-              "> **LATEST PROJECT UPDATE**",
-              ">",
-              `> ### ${latest.link}`,
-              ">",
-              `> ${latest.description}`,
-              ">",
-              `> ${latest.field} · Last push ${latest.updated}`,
-              "",
-              "### More projects",
-              ""
-            ];
-
-            for (const item of others) {
-              lines.push(
-                `**${item.link}** · ${item.field} · ${item.updated}  `,
-                item.description,
-                ""
-              );
-            }
-            lines.push(end);
 
             const { data: file } = await github.rest.repos.getContent({
               owner, repo, path: "README.md", ref: "main"
             });
-            const readme = Buffer.from(file.content, "base64").toString("utf8");
-            const showcase = lines.join("\n");
-
-            // First run replaces the old banner and table. Later runs update
-            // only the showcase between the two markers.
-            const existing = /<!-- project-showcase:start -->[\s\S]*?<!-- project-showcase:end -->/;
-            const original = /(^## Projects[ \t]*\r?\n)(?:[ \t]*\r?\n)*!\[Projects\]\(projects\.svg\)[ \t]*\r?\n(?:[ \t]*\r?\n)*(?:\|[^\r\n]*(?:\r?\n|$))+/m;
-
-            let updated;
-            if (existing.test(readme)) {
-              updated = readme.replace(existing, () => showcase);
-            } else if (original.test(readme)) {
-              updated = readme.replace(original, (_, heading) =>
-                `${heading}\n${showcase}\n\n`
-              );
-            } else {
-              throw new Error("Could not identify the old Projects table. README was preserved.");
+            const current = Buffer.from(file.content, "base64").toString("utf8");
+            const section = /^## Projects[ \t]*\r?\n[\s\S]*?(?=^## GitHub activity[ \t]*\r?$)/m;
+            if (!section.test(current)) {
+              throw new Error("Could not locate Projects and GitHub activity headings.");
             }
-
-            if (updated === readme) {
-              core.info("The showcase is already current.");
-              return;
-            }
+            const updated = current.replace(section, () => lines.join("\n") + "\n");
+            if (updated === current) return;
 
             await github.rest.repos.createOrUpdateFileContents({
-              owner,
-              repo,
-              path: "README.md",
-              branch: "main",
-              sha: file.sha,
-              message: "Refresh project showcase by latest push",
+              owner, repo, branch: "main", path: "README.md", sha: file.sha,
+              message: "Refresh project list by latest push",
               content: Buffer.from(updated, "utf8").toString("base64")
             });
