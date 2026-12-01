@@ -1,7 +1,4 @@
-![Rohit Vishwakarma — frontend, full-stack development and testing](hero.svg)
-
-**Frontend & full-stack development · Software testing**  
-Mumbai, India · [LinkedIn](https://www.linkedin.com/in/rohit-vishwakarma-207476345/)
+![Rohit Vishwakarma at a laptop overlooking Mumbai in the rain](mumbai-rain.svg)
 
 <p align="center">
   <a href="#about-me"><img src="nav-about-me.svg" width="132" height="46" alt="About me" /></a>
