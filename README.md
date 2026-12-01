@@ -27,27 +27,36 @@ I work across the interface and the API. I also like writing test cases, reprodu
 
 ## Projects
 
-![Projects](projects.svg)
+> **Latest update**
+>
+> ### [LinguaShield](https://github.com/ATOMIC7878/LinguaShield)
+>
+> Investigate suspicious messages, images and recordings across multiple languages.
+>
+> Last push: 2026-10-27
 
-| Repository | What you'll find |
-| --- | --- |
-| [LinguaShield](https://github.com/ATOMIC7878/LinguaShield) | A multilingual research prototype for investigating suspicious messages, screenshots and recordings. |
-| [KneeNova](https://github.com/ATOMIC7878/KneeNova) | A React and Python app for uploading knee MRI studies, viewing DICOM images and reviewing reports. |
-| [Traffic Congestion Predictor](https://github.com/ATOMIC7878/Traffic-Congestion-Predictor) | Our team's first-place department hackathon project, using machine learning and live data to predict congestion. |
-| [KesslerGrid](https://github.com/ATOMIC7878/KesslerGrid) | An orbital traffic simulation exploring collision avoidance and smart contracts. |
-| [CarGameProject-PC](https://github.com/ATOMIC7878/CarGameProject-PC) | A PC car game I built during an AR/VR workshop. |
-| [Study notes platform](https://github.com/ATOMIC7878/OtakuVerse) | A web platform for sharing study notes. |
-| [CodeVaultX Backend](https://github.com/ATOMIC7878/codevaultx-backend) | The JavaScript backend API for CodeVaultX. |
-| [Smart Green Zone Guardian](https://github.com/ATOMIC7878/Smart-Green-Zone-Guardian) | An IoT project for monitoring green zones. |
+### More projects
 
-<details>
-<summary><strong>Inside LinguaShield</strong> · Explore an investigation</summary>
+**[KneeNova](https://github.com/ATOMIC7878/KneeNova)** · 2026-10-26  
+Upload knee MRI studies, view DICOM images and review reports.
 
-A suspicious conversation can start with a message and continue through a screenshot or voice note. LinguaShield brings those pieces into one investigation. TrustPath connects the evidence, and the LUI copilot helps explain the findings. Selected workflows support English, Hindi and Marathi.
+**[KesslerGrid](https://github.com/ATOMIC7878/KesslerGrid)** · 2026-10-26  
+Simulate orbital traffic and explore collision avoidance.
 
-The prototype uses FastAPI, OCR and audio analysis. A voice similarity score alone cannot establish identity, and an acoustic score alone cannot establish whether speech is synthetic.
+**[Smart Green Zone Guardian](https://github.com/ATOMIC7878/Smart-Green-Zone-Guardian)** · 2026-10-22  
+An IoT project for monitoring green zones.
 
-</details>
+**[Traffic Congestion Predictor](https://github.com/ATOMIC7878/Traffic-Congestion-Predictor)** · 2026-10-22  
+Predict traffic congestion using machine learning and live data. First place at our department hackathon.
+
+**[OtakuVerse](https://github.com/ATOMIC7878/OtakuVerse)** · 2026-05-16  
+A web platform for sharing study notes.
+
+**[CodeVaultX Backend](https://github.com/ATOMIC7878/codevaultx-backend)** · 2026-05-07  
+The JavaScript API behind CodeVaultX.
+
+**[CarGameProject-PC](https://github.com/ATOMIC7878/CarGameProject-PC)** · 2025-02-21  
+A PC driving game I built during an AR/VR workshop.
 
 ## GitHub activity
 
