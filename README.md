@@ -7,23 +7,43 @@
 **Frontend & full-stack development · Software testing**  
 Mumbai, India · [LinkedIn](https://www.linkedin.com/in/rohit-vishwakarma-207476345/)
 
-[Tech stack](#tech-stack-and-skills) · [Projects](#projects) · [GitHub activity](#github-activity) · [Learning journey](#learning-journey)
+[About me](#about-me) · [Tech stack](#tech-stack-and-skills) · [Projects](#projects) · [GitHub activity](#github-activity) · [Learning journey](#learning-journey) · [Connect](#connect)
 
 ## About me
 
-I'm a Computer Science student interested in what happens between a click in the browser and a result someone can use. In KneeNova, that means following an MRI study from upload to report. In LinguaShield, it means helping someone trace a finding back to the message, image or recording behind it.
+<img src="section-about.svg" width="100%" alt="" />
 
-I work across the interface and the API. I also like writing test cases, reproducing bugs and checking what happens when an input is missing or unexpected.
+![Rohit Vishwakarma, Computer Science student in Mumbai](rohit-about.svg)
+
+I build web interfaces and the APIs behind them. I like following a single interaction all the way through: what someone clicks, what the server returns, and what happens when the input is unexpected.
+
+In **KneeNova**, that interaction takes a knee MRI study from upload to report. In **LinguaShield**, it lets someone trace an investigation finding back to a message, screenshot, or recording. My testing work includes writing test cases, reproducing bugs, and checking the result from the user's side.
 
 ## Tech stack and skills
 
-![Tech stack and skills](stack.svg)
+<img src="section-skills.svg" width="100%" alt="" />
 
-| Area | Tools and languages |
-| --- | --- |
-| Frontend | React · HTML · JavaScript · TypeScript |
-| Backend and programming | Python · FastAPI · Java · C++ · Kotlin |
-| Testing | Selenium WebDriver · TestNG · JUnit · Postman |
+![Frontend, backend and testing toolkit](rohit-toolkit.svg)
+
+<details open>
+<summary><strong>Languages, tools and practices</strong></summary>
+
+| Area | Languages, tools and practices |
+| :--- | :--- |
+| **Programming** | JAVA · PYTHON · C++ · KOTLIN · JAVASCRIPT · TYPESCRIPT |
+| **Frontend** | REACT · HTML · CSS · JAVASCRIPT · TYPESCRIPT |
+| **Backend & APIs** | FASTAPI · PYTHON · PHP · JDBC · JAVASCRIPT · XML |
+| **Databases** | SQL · MYSQL · SQLITE · MONGODB |
+| **Software testing** | SELENIUM WEBDRIVER · TESTNG · JUNIT · POSTMAN · JMETER |
+| **Quality assurance** | MANUAL TESTING · FUNCTIONAL TESTING · TEST CASE DESIGN |
+| **Multimodal analysis** | OCR · IMAGE ANALYSIS · MULTILINGUAL TEXT ANALYSIS · AUDIO ANALYSIS · SPEAKER COMPARISON |
+| **Machine learning** | PREDICTION · LIVE TRAFFIC DATA |
+| **Internet of Things** | ESP32 · ARDUINO · RASPBERRY PI · SENSOR NETWORKS · THINGSPEAK |
+| **Core CS & tools** | DSA (C++) · OOP · DBMS · NETWORKING · LINUX · GIT · AGILE · UNITY |
+
+</details>
+
+<img src="section-projects.svg" width="100%" alt="" />
 
 ## Projects
 
@@ -45,6 +65,8 @@ I work across the interface and the API. I also like writing test cases, reprodu
 
 ## GitHub activity
 
+<img src="section-activity.svg" width="100%" alt="" />
+
 ![Activity in the past year](https://raw.githubusercontent.com/ATOMIC7878/ATOMIC7878/profile-activity/activity.svg)
 
 ### Contribution calendar
@@ -53,18 +75,23 @@ I work across the interface and the API. I also like writing test cases, reprodu
 
 ## Learning journey
 
-![Learning journey](journey.svg)
+<img src="section-journey.svg" width="100%" alt="" />
 
-| Experience | What I explored |
-| --- | --- |
-| AR/VR workshop | Building a PC car game as a hands-on workshop project. |
-| Department hackathon | Combining live traffic data with machine learning in a team that earned first place. |
-| Academic research | Bringing multilingual text, image and audio analysis into a single investigation in LinguaShield. |
+![Learning journey from workshop to hackathon to research](rohit-journey.svg)
+
+**AR/VR workshop**  
+I built a playable [PC driving game](https://github.com/ATOMIC7878/CarGameProject-PC) during the workshop.
+
+**Department hackathon**  
+Our team combined live traffic data with machine learning in [Traffic Congestion Predictor](https://github.com/ATOMIC7878/Traffic-Congestion-Predictor) and earned first place.
+
+**Academic research**  
+With [LinguaShield](https://github.com/ATOMIC7878/LinguaShield), I explored how text, image, and audio findings can help someone investigate a suspicious conversation across languages.
 
 ## Connect
 
-![Connect](connect.svg)
+<img src="section-connect.svg" width="100%" alt="" />
 
-For conversations about frontend development, API testing or any of these projects, [find me on LinkedIn](https://www.linkedin.com/in/rohit-vishwakarma-207476345/).
+[![Connect with Rohit Vishwakarma on LinkedIn](rohit-linkedin.svg)](https://www.linkedin.com/in/rohit-vishwakarma-207476345/)
 
-
+For a conversation about frontend development, API testing, or one of my projects, [message me on LinkedIn](https://www.linkedin.com/in/rohit-vishwakarma-207476345/).
