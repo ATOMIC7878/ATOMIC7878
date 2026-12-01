@@ -27,36 +27,21 @@ I work across the interface and the API. I also like writing test cases, reprodu
 
 ## Projects
 
-> **Latest update**
->
-> ### [LinguaShield](https://github.com/ATOMIC7878/LinguaShield)
->
-> Investigate suspicious messages, images and recordings across multiple languages.
->
-> Last push: 2026-10-27
+<a href="https://github.com/ATOMIC7878/LinguaShield"><img src="assets/project-cards/LinguaShield.svg" width="100%" alt="LinguaShield: Investigate suspicious messages, screenshots and voice recordings. Last push 27 Oct 2026" /></a>
 
-### More projects
+<a href="https://github.com/ATOMIC7878/KneeNova"><img src="assets/project-cards/KneeNova.svg" width="100%" alt="KneeNova: Upload knee MRI studies and inspect DICOM images in the browser. Last push 26 Oct 2026" /></a>
 
-**[KneeNova](https://github.com/ATOMIC7878/KneeNova)** · 2026-10-26  
-Upload knee MRI studies, view DICOM images and review reports.
+<a href="https://github.com/ATOMIC7878/KesslerGrid"><img src="assets/project-cards/KesslerGrid.svg" width="100%" alt="KesslerGrid: Explore how satellites move through shared orbital space. Last push 26 Oct 2026" /></a>
 
-**[KesslerGrid](https://github.com/ATOMIC7878/KesslerGrid)** · 2026-10-26  
-Simulate orbital traffic and explore collision avoidance.
+<a href="https://github.com/ATOMIC7878/Smart-Green-Zone-Guardian"><img src="assets/project-cards/Smart-Green-Zone-Guardian.svg" width="100%" alt="Smart Green Zone Guardian: An IoT project for monitoring green zones. Last push 22 Oct 2026" /></a>
 
-**[Smart Green Zone Guardian](https://github.com/ATOMIC7878/Smart-Green-Zone-Guardian)** · 2026-10-22  
-An IoT project for monitoring green zones.
+<a href="https://github.com/ATOMIC7878/Traffic-Congestion-Predictor"><img src="assets/project-cards/Traffic-Congestion-Predictor.svg" width="100%" alt="Traffic Congestion Predictor: Predict traffic congestion with machine learning and live data. Last push 22 Oct 2026" /></a>
 
-**[Traffic Congestion Predictor](https://github.com/ATOMIC7878/Traffic-Congestion-Predictor)** · 2026-10-22  
-Predict congestion with machine learning and live data. First place at our department hackathon.
+<a href="https://github.com/ATOMIC7878/OtakuVerse"><img src="assets/project-cards/OtakuVerse.svg" width="100%" alt="OtakuVerse: A web platform for sharing study notes. Last push 16 May 2026" /></a>
 
-**[OtakuVerse](https://github.com/ATOMIC7878/OtakuVerse)** · 2026-05-16  
-A web platform for sharing study notes.
+<a href="https://github.com/ATOMIC7878/codevaultx-backend"><img src="assets/project-cards/codevaultx-backend.svg" width="100%" alt="CodeVaultX Backend: The JavaScript API behind CodeVaultX. Last push 07 May 2026" /></a>
 
-**[CodeVaultX Backend](https://github.com/ATOMIC7878/codevaultx-backend)** · 2026-05-07  
-The JavaScript API behind CodeVaultX.
-
-**[CarGameProject-PC](https://github.com/ATOMIC7878/CarGameProject-PC)** · 2025-02-21  
-A PC driving game I built during an AR/VR workshop.
+<a href="https://github.com/ATOMIC7878/CarGameProject-PC"><img src="assets/project-cards/CarGameProject-PC.svg" width="100%" alt="CarGameProject-PC: A playable PC driving game built during an AR/VR workshop. Last push 21 Feb 2025" /></a>
 
 ## GitHub activity
 
