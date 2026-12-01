@@ -47,7 +47,7 @@ Simulate orbital traffic and explore collision avoidance.
 An IoT project for monitoring green zones.
 
 **[Traffic Congestion Predictor](https://github.com/ATOMIC7878/Traffic-Congestion-Predictor)** · 2026-10-22  
-Predict traffic congestion using machine learning and live data. First place at our department hackathon.
+Predict congestion with machine learning and live data. First place at our department hackathon.
 
 **[OtakuVerse](https://github.com/ATOMIC7878/OtakuVerse)** · 2026-05-16  
 A web platform for sharing study notes.
