@@ -52,11 +52,11 @@ In **KneeNova**, that interaction takes a knee MRI study from upload to report. 
 
 ## Journey
 
-| Milestone | What I built |
-| :--- | :--- |
-| **AR/VR workshop** | Built a playable [PC driving game](https://github.com/ATOMIC7878/CarGameProject-PC) during the workshop. |
-| **Department hackathon** | Our team won **first place** with [Traffic Congestion Predictor](https://github.com/ATOMIC7878/Traffic-Congestion-Predictor), combining live data with machine learning. |
-| **Academic research** | Built [LinguaShield](https://github.com/ATOMIC7878/LinguaShield) to bring messages, screenshots and recordings into one multilingual investigation. |
+<a href="https://github.com/ATOMIC7878/CarGameProject-PC"><img src="milestone-workshop.svg" width="100%" alt="AR/VR WORKSHOP: I built a playable car game during an AR/VR workshop. " /></a>
+
+<a href="https://github.com/ATOMIC7878/Traffic-Congestion-Predictor"><img src="milestone-hackathon.svg" width="100%" alt="DEPARTMENT HACKATHON: Our team combined live traffic data with machine learning and won first place at our department hackathon." /></a>
+
+<a href="https://github.com/ATOMIC7878/LinguaShield"><img src="milestone-research.svg" width="100%" alt="ACADEMIC RESEARCH: I built LinguaShield to connect suspicious messages, screenshots and recordings in one investigation." /></a>
 
 ## Connect
 
