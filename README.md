@@ -23,21 +23,21 @@ In **KneeNova**, that interaction takes a knee MRI study from upload to report. 
 
 ## Projects
 
-<a href="https://github.com/ATOMIC7878/LinguaShield"><img src="assets/project-cards/LinguaShield.svg" width="100%" alt="LinguaShield: Investigate suspicious messages, screenshots and voice recordings. Last push 27 Oct 2026" /></a>
+<a href="https://github.com/ATOMIC7878/Traffic-Congestion-Predictor"><img src="assets/project-cards/Traffic-Congestion-Predictor.svg" width="100%" alt="Traffic Congestion Predictor: Predict traffic congestion with machine learning and live data. Last push 01 Dec 2026" /></a>
 
-<a href="https://github.com/ATOMIC7878/KneeNova"><img src="assets/project-cards/KneeNova.svg" width="100%" alt="KneeNova: Upload knee MRI studies and inspect DICOM images in the browser. Last push 26 Oct 2026" /></a>
+<a href="https://github.com/ATOMIC7878/Smart-Green-Zone-Guardian"><img src="assets/project-cards/Smart-Green-Zone-Guardian.svg" width="100%" alt="Smart Green Zone Guardian: An IoT project for monitoring green zones. Last push 01 Dec 2026" /></a>
 
-<a href="https://github.com/ATOMIC7878/KesslerGrid"><img src="assets/project-cards/KesslerGrid.svg" width="100%" alt="KesslerGrid: Explore how satellites move through shared orbital space. Last push 26 Oct 2026" /></a>
+<a href="https://github.com/ATOMIC7878/KneeNova"><img src="assets/project-cards/KneeNova.svg" width="100%" alt="KneeNova: Upload knee MRI studies and inspect DICOM images in the browser. Last push 01 Dec 2026" /></a>
 
-<a href="https://github.com/ATOMIC7878/Smart-Green-Zone-Guardian"><img src="assets/project-cards/Smart-Green-Zone-Guardian.svg" width="100%" alt="Smart Green Zone Guardian: An IoT project for monitoring green zones. Last push 22 Oct 2026" /></a>
+<a href="https://github.com/ATOMIC7878/KesslerGrid"><img src="assets/project-cards/KesslerGrid.svg" width="100%" alt="KesslerGrid: Explore how satellites move through shared orbital space. Last push 01 Dec 2026" /></a>
 
-<a href="https://github.com/ATOMIC7878/Traffic-Congestion-Predictor"><img src="assets/project-cards/Traffic-Congestion-Predictor.svg" width="100%" alt="Traffic Congestion Predictor: Predict traffic congestion with machine learning and live data. Last push 22 Oct 2026" /></a>
+<a href="https://github.com/ATOMIC7878/codevaultx-backend"><img src="assets/project-cards/codevaultx-backend.svg" width="100%" alt="CodeVaultX Backend: The JavaScript API behind CodeVaultX. Last push 01 Dec 2026" /></a>
 
-<a href="https://github.com/ATOMIC7878/OtakuVerse"><img src="assets/project-cards/OtakuVerse.svg" width="100%" alt="OtakuVerse: A web platform for sharing study notes. Last push 16 May 2026" /></a>
+<a href="https://github.com/ATOMIC7878/OtakuVerse"><img src="assets/project-cards/OtakuVerse.svg" width="100%" alt="OtakuVerse: A web platform for sharing study notes. Last push 01 Dec 2026" /></a>
 
-<a href="https://github.com/ATOMIC7878/codevaultx-backend"><img src="assets/project-cards/codevaultx-backend.svg" width="100%" alt="CodeVaultX Backend: The JavaScript API behind CodeVaultX. Last push 07 May 2026" /></a>
+<a href="https://github.com/ATOMIC7878/LinguaShield"><img src="assets/project-cards/LinguaShield.svg" width="100%" alt="LinguaShield: Investigate suspicious messages, screenshots and voice recordings. Last push 01 Dec 2026" /></a>
 
-<a href="https://github.com/ATOMIC7878/CarGameProject-PC"><img src="assets/project-cards/CarGameProject-PC.svg" width="100%" alt="CarGameProject-PC: A playable PC driving game built during an AR/VR workshop. Last push 21 Feb 2025" /></a>
+<a href="https://github.com/ATOMIC7878/CarGameProject-PC"><img src="assets/project-cards/CarGameProject-PC.svg" width="100%" alt="CarGameProject-PC: A playable PC driving game built during an AR/VR workshop. Last push 01 Dec 2026" /></a>
 
 ## GitHub activity
 
