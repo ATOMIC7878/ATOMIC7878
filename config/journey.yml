@@ -1,0 +1,27 @@
+# Add a milestone by copying a block. No dates are shown unless you add `date:`.
+milestones:
+  - title: AR/VR Workshop
+    text: Built a playable PC driving game using Unity and gained practical experience in interactive development.
+    icon: wheel
+    accent: "#FFC76A"
+    repository: ATOMIC7878/CarGameProject-PC
+  - title: Department Hackathon
+    text: Worked with my team on Traffic Congestion Predictor and achieved first place at the department fest hackathon.
+    icon: trophy
+    accent: "#F472B6"
+    repository: ATOMIC7878/Traffic-Congestion-Predictor
+  - title: Academic Research
+    text: Explored multilingual and multimodal suspicious communication analysis through LinguaShield.
+    icon: search
+    accent: "#65F5B4"
+    repository: ATOMIC7878/LinguaShield
+  - title: Application Development
+    text: Developing practical experience across frontend, full-stack applications and application development.
+    icon: phone
+    accent: "#45E6FF"
+    repository: null
+  - title: Software Testing
+    text: Building knowledge in manual testing, automation, API testing, test case design and software quality.
+    icon: bug
+    accent: "#A78BFA"
+    repository: null

@@ -1,0 +1,115 @@
+# One entry per project. Cards are ordered automatically by latest push.
+# New public repositories appear on their own with a default illustration.
+# To customise one, add an entry here. To hide one, set visible: false.
+settings:
+  auto_include_new: true
+  exclude:
+    - "ATOMIC7878/ATOMIC7878"
+
+projects:
+  - repository: ATOMIC7878/LinguaShield
+    title: LinguaShield
+    category: Applied AI research prototype
+    description: >-
+      Academic research prototype for examining suspicious messages,
+      screenshots, recordings and possible voice impersonation, with the
+      evidence correlated in one place. Results support human judgement.
+    technologies: [Python, FastAPI, OCR, Machine Learning, Audio Processing, Multilingual]
+    illustration: waveform
+    accent: "#65F5B4"
+    map_label: Investigation center
+    linkedin_post: null
+    visible: true
+
+  - repository: ATOMIC7878/KneeNova
+    title: KneeNova
+    category: Medical imaging research
+    description: >-
+      Knee MRI research application: upload a DICOM study, choose an image
+      series, review slices, run machine learning analysis and read a
+      structured report. Not a clinical diagnostic tool.
+    technologies: [React, Vite, Python, FastAPI, PyTorch, DICOM, Machine Learning]
+    illustration: mri
+    accent: "#45E6FF"
+    map_label: Research facility
+    linkedin_post: null
+    visible: true
+
+  - repository: ATOMIC7878/KesslerGrid
+    title: KesslerGrid
+    category: Orbital traffic simulation
+    description: >-
+      A 3D simulation exploring satellite collision avoidance, operator
+      accountability and coordination through smart contracts on a test chain.
+    technologies: [React, TypeScript, Three.js, Node.js, Solidity, Blockchain Simulation]
+    illustration: orbit
+    accent: "#A78BFA"
+    map_label: Orbital observatory
+    linkedin_post: null
+    visible: true
+
+  - repository: ATOMIC7878/Smart-Green-Zone-Guardian
+    title: Smart Green Zone Guardian
+    category: Internet of Things
+    description: >-
+      ESP32 environmental monitor that watches fire-risk indicators and unusual
+      sound or vibration activity in forests and protected green zones.
+    technologies: [ESP32, Arduino, C++, Environmental Sensors, ThingSpeak]
+    illustration: forest
+    accent: "#65F5B4"
+    map_label: Green district
+    linkedin_post: null
+    visible: true
+
+  - repository: ATOMIC7878/Traffic-Congestion-Predictor
+    title: Traffic Congestion Predictor
+    category: Machine learning
+    description: >-
+      Compares driving routes in Mumbai using route data, weather conditions
+      and machine learning congestion predictions.
+    achievement: "1st place, department fest hackathon (Otaku Club team)"
+    technologies: [Python, Streamlit, Scikit-learn, Machine Learning, Folium, OpenRouteService, Weather API]
+    illustration: traffic
+    accent: "#FFC76A"
+    map_label: Transport center
+    linkedin_post: null
+    visible: true
+
+  - repository: ATOMIC7878/OtakuVerse
+    title: OtakuVerse
+    category: Full-stack web platform
+    description: >-
+      Study notes sharing platform that helps students access, organise and
+      share educational resources, with sign-in and an admin panel.
+    technologies: [HTML, CSS, JavaScript, Node.js, Express, MongoDB, JWT]
+    illustration: library
+    accent: "#F472B6"
+    map_label: Digital library
+    linkedin_post: null
+    visible: true
+
+  - repository: ATOMIC7878/codevaultx-backend
+    title: CodeVaultX Backend
+    category: Backend API
+    description: >-
+      Node.js, Express and MongoDB API that powers the server side of
+      CodeVaultX.
+    technologies: [JavaScript, Node.js, Express, MongoDB, JWT]
+    illustration: server
+    accent: "#45E6FF"
+    map_label: Server facility
+    linkedin_post: null
+    visible: true
+
+  - repository: ATOMIC7878/CarGameProject-PC
+    title: CarGameProject-PC
+    category: Game development
+    description: >-
+      A playable PC driving game built in Unity during an AR/VR workshop, for
+      hands-on practice with game development and interactive environments.
+    technologies: [Unity, "C#"]
+    illustration: highway
+    accent: "#FFC76A"
+    map_label: Driving circuit
+    linkedin_post: null
+    visible: true

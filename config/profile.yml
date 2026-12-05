@@ -1,0 +1,47 @@
+# Personal information. Nothing here is ever overwritten by automation.
+name: "Rohit Vishwakarma"
+username: "ATOMIC7878"
+avatar_url: "https://avatars.githubusercontent.com/u/198212707?v=4&s=320"
+location: "Mumbai, India"
+timezone: "Asia/Kolkata"
+utc_offset_minutes: 330          # Asia/Kolkata has no daylight saving
+weather: { latitude: 19.076, longitude: 72.8777, label: "Mumbai" }
+education: "Computer Science student"
+# Show the live GitHub avatar beside the introduction.
+show_avatar: true
+
+# Typed under your name in the hero banner, in this order.
+titles:
+  - "SOFTWARE TESTING"
+  - "ASPIRING APP DEVELOPER"
+
+about:
+  - >-
+    I am a Computer Science student in Mumbai, and what draws me to software is
+    the moment it stops doing what it should. I like to reproduce that moment,
+    trace the bug, and help make the application more dependable.
+  - >-
+    I build as well as test. My practical work spans frontend and full-stack
+    development, with projects in healthcare technology, multilingual scam
+    investigation, machine learning, IoT, web applications and simulation.
+  - >-
+    My aim is to make useful applications and know how to question them properly:
+    does each feature behave, does the API respond correctly, and what happens
+    with unexpected input or at the edges?
+
+contact:
+  github: "https://github.com/ATOMIC7878"
+  linkedin: "https://www.linkedin.com/in/rohit-vishwakarma-207476345/"
+  email: "rohitrog7878@gmail.com"
+  invitation: >-
+    If you are working on something that needs careful testing, building an
+    application, or looking for a collaborator, I would like to hear about it.
+
+# Language chart rules.
+languages:
+  exclude_repositories: []          # forks, archived and the profile repo are always excluded
+  exclude_by_repository:
+    CarGameProject-PC:
+      - "ASP.NET"                   # Mono runtime files shipped with the Windows build
+  count_inside_archives: true       # read source files inside .zip files when GitHub sees none
+  max_rows: 8

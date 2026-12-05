@@ -1,0 +1,92 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"     # about every six hours (UTC); GitHub may start it late
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "config/**"
+      - "scripts/**"
+      - "templates/**"
+      - "tests/**"
+      - "requirements.txt"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Test
+        run: python -m unittest discover -s tests
+
+      - name: Restore the last published snapshot
+        run: |
+          mkdir -p build/live
+          if git ls-remote --exit-code --heads origin profile-assets >/dev/null; then
+            git fetch --depth=1 origin profile-assets
+            git archive FETCH_HEAD | tar -x -C build/live
+            echo "PREVIOUS_TREE=$(git rev-parse 'FETCH_HEAD^{tree}')" >> "$GITHUB_ENV"
+          fi
+
+      - name: Fetch GitHub data and Mumbai weather
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_github.py
+
+      - name: Draw changed artwork and update README
+        run: python scripts/build.py
+
+      - name: Validate
+        run: python scripts/validate.py
+
+      - name: Publish data-driven artwork (single commit, no history growth)
+        run: |
+          export GIT_INDEX_FILE="$RUNNER_TEMP/assets.index"
+          git --work-tree=build/live add -A -f .
+          tree=$(git write-tree)
+          if [ "$tree" = "${PREVIOUS_TREE:-}" ]; then
+            echo "Live artwork unchanged."
+            exit 0
+          fi
+          export GIT_AUTHOR_NAME="github-actions[bot]" GIT_COMMITTER_NAME="github-actions[bot]"
+          export GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          export GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+          commit=$(git commit-tree "$tree" -m "Refresh live profile artwork")
+          git push --force origin "$commit:refs/heads/profile-assets"
+
+      - name: Commit README or static artwork only if they changed
+        run: |
+          git add README.md assets
+          if [ -d docs ]; then git add -A docs; fi
+          if git diff --cached --quiet; then
+            echo "Nothing to commit on main."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update generated profile content"
+          git pull --rebase origin main
+          git push origin HEAD:main

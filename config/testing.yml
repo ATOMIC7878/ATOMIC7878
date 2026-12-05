@@ -1,0 +1,12 @@
+# Software testing portfolio. Hidden until enabled AND at least one real item exists.
+enabled: false
+title: Software Testing Portfolio
+intro: ""
+items: []
+# Example of the shape (do not enable with made-up content):
+# items:
+#   - title: "Name of the real piece of work"
+#     type: "Manual testing"        # automation, test cases, bug report, API collection, Selenium, performance, demo
+#     description: "What was tested and how."
+#     url: "https://github.com/ATOMIC7878/your-repository"
+#     linkedin_post: null

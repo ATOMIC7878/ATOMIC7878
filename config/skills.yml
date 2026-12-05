@@ -1,0 +1,33 @@
+# Self-reported skills. icon: a pixel icon name, or code: up to 3 characters.
+# Categories appear in this order.
+categories:
+  - name: Software Testing
+    accent: "#65F5B4"
+    items: [{n: MANUAL TESTING, icon: cursor}, {n: FUNCTIONAL TESTING, icon: check}, {n: TEST CASE DESIGN, icon: clipboard}, {n: BUG REPORTING, icon: bug}, {n: REGRESSION TESTING, icon: loop}, {n: API TESTING, icon: plug}, {n: SELENIUM WEBDRIVER, icon: browser}, {n: TESTNG, icon: flask}, {n: JUNIT, icon: flask}, {n: POSTMAN, icon: send}, {n: JMETER, icon: gauge}]
+  - name: Android Development
+    accent: "#65F5B4"
+    items: [{n: ANDROID STUDIO, icon: phone}, {n: KOTLIN, code: KT}, {n: JAVA, code: JV}, {n: SQLITE, icon: database}, {n: RECYCLERVIEW, icon: list}, {n: CRUD OPERATIONS, icon: loop}]
+  - name: Programming Languages
+    accent: "#45E6FF"
+    items: [{n: JAVA, code: JV}, {n: PYTHON, code: PY}, {n: C++, code: "C+"}, {n: KOTLIN, code: KT}, {n: JAVASCRIPT, code: JS}, {n: TYPESCRIPT, code: TS}, {n: R, code: R}, {n: PHP, code: PHP}, {n: SQL, icon: database}]
+  - name: Frontend Development
+    accent: "#F472B6"
+    items: [{n: HTML5, icon: markup}, {n: CSS3, icon: palette}, {n: JAVASCRIPT, code: JS}, {n: TYPESCRIPT, code: TS}, {n: REACT, icon: atom}]
+  - name: Backend and APIs
+    accent: "#A78BFA"
+    items: [{n: PYTHON, code: PY}, {n: FASTAPI, icon: bolt}, {n: NODE.JS, icon: node}, {n: EXPRESS.JS, icon: route}, {n: PHP, code: PHP}, {n: JDBC, icon: plug}, {n: XML, icon: markup}]
+  - name: Databases
+    accent: "#FFC76A"
+    items: [{n: MYSQL, icon: database}, {n: SQLITE, icon: database}, {n: MONGODB, icon: document}, {n: SQL, icon: table}]
+  - name: Machine Learning and Data Analysis
+    accent: "#A78BFA"
+    items: [{n: PYTHON, code: PY}, {n: PANDAS, icon: table}, {n: SCIKIT-LEARN, icon: nodes}, {n: MATPLOTLIB, icon: chart}, {n: SEABORN, icon: wave}, {n: PREDICTIVE MODELLING, icon: gauge}]
+  - name: Multimodal Analysis
+    accent: "#45E6FF"
+    items: [{n: OCR, icon: scan}, {n: TEXT ANALYSIS, icon: document}, {n: IMAGE ANALYSIS, icon: image}, {n: AUDIO ANALYSIS, icon: wave}, {n: SPEAKER COMPARISON, icon: mic}, {n: MULTILINGUAL PROCESSING, icon: globe}]
+  - name: Internet of Things
+    accent: "#FFC76A"
+    items: [{n: ESP32, icon: chip}, {n: ARDUINO, icon: chip}, {n: RASPBERRY PI, icon: board}, {n: SENSOR NETWORKS, icon: antenna}, {n: THINGSPEAK, icon: chart}]
+  - name: Core Computer Science and Tools
+    accent: "#F472B6"
+    items: [{n: DATA STRUCTURES AND ALGORITHMS, icon: nodes}, {n: OBJECT-ORIENTED PROGRAMMING, icon: cube}, {n: DBMS, icon: database}, {n: COMPUTER NETWORKS, icon: antenna}, {n: LINUX, icon: terminal}, {n: GIT, icon: branch}, {n: GITHUB, icon: nodes}, {n: AGILE, icon: loop}, {n: SDLC, icon: route}, {n: UNITY, icon: cube}]

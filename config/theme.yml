@@ -1,0 +1,20 @@
+# Colours and animation settings for the whole profile.
+name: "ATOMIC7878 | PIXEL DISTRICT"
+colors:
+  background: "#070B14"
+  navy: "#0D1526"
+  midnight: "#14213D"
+  cyan: "#45E6FF"
+  mint: "#65F5B4"
+  purple: "#A78BFA"
+  pink: "#F472B6"
+  amber: "#FFC76A"
+  text: "#F1F5F9"
+  muted: "#B4C4D8"
+animation:
+  hero_seconds: 12        # loop length, keep between 8 and 14
+  hero_frame_ms: 60       # 60 ms is about 17 frames per second
+  panel_seconds: 6
+  panel_frame_ms: 80
+  city_seconds: 12
+  city_frame_ms: 70
