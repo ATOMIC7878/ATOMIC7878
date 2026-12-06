@@ -164,6 +164,6 @@ Refreshed about every six hours by GitHub Actions, so it is a recent snapshot ra
 <p align="center">
 <a href="https://github.com/ATOMIC7878"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/connect/github.png"><img src="assets/connect/github.gif" width="200" alt="GitHub profile"></picture></a>
 <a href="https://www.linkedin.com/in/rohit-vishwakarma-207476345/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/connect/linkedin.png"><img src="assets/connect/linkedin.gif" width="200" alt="LinkedIn profile"></picture></a>
-<a href="mailto:rohitv8169@gmail.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/connect/email.png"><img src="assets/connect/email.gif" width="200" alt="Email rohitv8169@gmail.com"></picture></a>
+<a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rohitv8169@gmail.com"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/connect/email.png"><img src="assets/connect/email.gif" width="200" alt="Email rohitv8169@gmail.com"></picture></a>
 </p>
 <!-- PD:connect:end -->

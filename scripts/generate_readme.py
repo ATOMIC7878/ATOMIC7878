@@ -164,7 +164,7 @@ def testing(cfg) -> str:
 def connect(profile) -> str:
     c = profile["contact"]
     links = [("github", "GitHub profile", c["github"]), ("linkedin", "LinkedIn profile", c["linkedin"]),
-             ("email", f"Email {c['email']}", f"mailto:{c['email']}")]
+             ("email", f"Email {c['email']}", f"https://mail.google.com/mail/?view=cm&fs=1&to={c['email']}")]
     buttons = "\n".join(
         f'<a href="{html.escape(url)}">{picture(f"assets/connect/{key}", label, width="200", mobile=False)}</a>'
         for key, label, url in links)
