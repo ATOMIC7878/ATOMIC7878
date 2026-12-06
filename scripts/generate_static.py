@@ -10,7 +10,8 @@ from pixelkit import (C, animate, canvas, code_icon, fit, font, icon, load, mix,
 
 NAV = [("ABOUT", "person", "cyan"), ("SKILLS", "grid", "mint"), ("PROJECTS", "folder", "purple"),
        ("ACTIVITY", "chart", "amber"), ("JOURNEY", "flag", "pink"), ("CONNECT", "antenna", "cyan")]
-CONTACT = [("GITHUB", "branch", "purple"), ("LINKEDIN", "card", "cyan"), ("EMAIL", "mail", "mint")]
+BRAND_DIR = Path(__file__).resolve().parent.parent / "assets" / "icons" / "brand"
+CONTACT = [("GITHUB", "github", "purple"), ("LINKEDIN", "linkedin", "cyan"), ("EMAIL", "mail", "mint")]
 
 
 # ------------------------------------------------------------------ buttons
@@ -22,7 +23,13 @@ def button(label, ic, accent, w, h, size, path, frames=24):
     scale = 4 if h < 120 else 5
     total = 11 * scale + 16 + text_w(label, f)
     x = (w - total) // 2
-    icon(d, x, (h - 11 * scale) // 2, ic, accent, scale)
+    brand = BRAND_DIR / f"{ic}.png"
+    if brand.exists():  # official logo mark, drawn smoothly rather than as pixel art
+        size = int(11 * scale * 1.2)
+        mark = Image.open(brand).convert("RGBA").resize((size, size), Image.LANCZOS)
+        base.paste(mark, (x - (size - 11 * scale) // 2, (h - size) // 2), mark)
+    else:
+        icon(d, x, (h - 11 * scale) // 2, ic, accent, scale)
     d.text((x + 11 * scale + 16, h / 2), label, font=f, fill=rgb(C["text"]), anchor="lm")
 
     def render(t):
@@ -46,7 +53,7 @@ def contact_buttons(out: Path):
     for label, ic, accent in CONTACT:
         button(label, ic, accent, 440, 132, 44, out / "connect" / f"{label.lower()}.gif")
     # Shared button for individual project READMEs, used only once a real post exists.
-    button("LINKEDIN DEMO", "card", "cyan", 480, 120, 36, out / "connect" / "linkedin-demo.gif")
+    button("LINKEDIN DEMO", "linkedin", "cyan", 480, 120, 36, out / "connect" / "linkedin-demo.gif")
 
 
 # ------------------------------------------------------------------ dividers
